@@ -32,7 +32,7 @@ const PROJECTS = [
     metrics: [
       { label: "Return", value: "+5.50%" },
       { label: "Sharpe Ratio", value: "1.14" },
-      { label: "Max Drawdown", value: "-3.47%" },
+      { label: "Max Drawdown", value: "-18.23% → -3.47%" },
     ],
     details:
       "Developed a multi-asset Deep Q-Network trading agent for cryptocurrency portfolio management across BTC, ETH, ADA, and MATIC. Built a multi-page Streamlit dashboard to visualize training progress, portfolio performance, and trading metrics.",
@@ -47,7 +47,9 @@ const PROJECTS = [
     summary:
       "Predicting how strong concrete will be before it's poured, from its material mix alone.",
     tech: ["Python", "TensorFlow", "Scikit-learn"],
-    metrics: [],
+    metrics: [
+      { label: "R² Score", value: "0.943" },
+    ],
     details:
       "Built a Gradient Boosting regression model to predict concrete compressive strength from material composition. Improved model performance through feature engineering, data preprocessing, and 5-fold cross-validation.",
     github:
@@ -62,7 +64,9 @@ const PROJECTS = [
     summary:
       "A full social app — auth, posts, comments, likes — with the backend tuned for speed.",
     tech: ["Next.js", "React.js", "MongoDB"],
-    metrics: [],
+    metrics: [
+      { label: "API Latency", value: "-40%" },
+    ],
     details:
       "Built a full-stack social media platform featuring user authentication, profile management, posts, comments, likes, and social interactions. Optimized MongoDB queries and indexing, reducing API response latency by 40%.",
     github: "https://github.com/balaji-tammireddy/vibes",
@@ -98,63 +102,99 @@ const VIT_COURSEWORK = [
   "Software Engineering",
 ];
 
-const JOURNEY = [
-  {
-    id: "vit",
-    year: "2022",
-    type: "Education",
-    title: "VIT-AP University",
-    subtitle: "B.Tech Computer Science — AI & ML",
-    period: "2022 – 2026",
-    details:
-      "Began my B.Tech in Computer Science with a specialization in Artificial Intelligence and Machine Learning, building a foundation in programming, algorithms, and modern AI.",
-    accent: "var(--teal)",
-  },
+const EXPERIENCE = [
   {
     id: "movate",
-    year: "Jun 2024",
-    type: "Internship",
+    category: "Data Science",
+    accentVar: "var(--teal)",
     title: "Movate Technologies",
     subtitle: "Data Science Intern",
     period: "Jun 2024 – Sep 2024",
+    duration: "4 months",
+    summary:
+      "Built an end-to-end NLP pipeline for sentiment-based movie rating prediction with web scraping, TF-IDF features, and a Linear Regression model.",
+    tech: ["Python", "Scikit-learn", "NLP", "TF-IDF", "Selenium", "BeautifulSoup"],
+    metrics: [
+      { label: "R² Score", value: "0.898" },
+    ],
     details:
       "During my internship at Movate Technologies, I developed an end-to-end NLP pipeline for sentiment-based movie rating prediction. The project involved automating data collection through web scraping, preprocessing large volumes of text, engineering features with TF-IDF, and training a Linear Regression model that achieved an R² score of 0.898.",
-    accent: "var(--teal)",
+    logo: "/logos/movate.png",
+    blackBg: true,
   },
   {
     id: "tensorgo",
-    year: "Dec 2025",
-    type: "Internship",
+    category: "Full-Stack Web Development",
+    accentVar: "var(--teal)",
     title: "TensorGo",
     subtitle: "Full-Stack Developer Intern",
     period: "Dec 2025 – Mar 2026",
+    duration: "3 months",
+    summary:
+      "Contributed to a role-based HR Management System using the MERN stack with employee management, RBAC, and timesheet/bugsheet modules.",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "MERN"],
+    metrics: [],
     details:
       "Contributed to the development of a role-based HR Management System using the MERN stack. Implemented employee management, role-based access control, and timesheet and bugsheet modules, then deployed the application on a Virtual Machine with a custom production domain.",
-    accent: "var(--teal)",
+    logo: "/logos/tensorgo.png",
+    blackBg: true,
+  },
+];
+
+const EDUCATION = {
+  id: "vitap",
+  title: "VIT-AP University",
+  degree: "B.Tech Computer Science — AI & ML",
+  period: "2022 – 2026",
+  cgpa: 8.36,
+  cgpaMax: 10,
+  coursework: VIT_COURSEWORK,
+  logo: "/logos/vitap.png",
+  blackBg: false,
+  accentVar: "var(--amber)",
+};
+
+// Lightweight horizontal journey milestones — no detail, just reference
+const HORIZONTAL_JOURNEY = [
+  {
+    id: "vit-start",
+    year: "2022",
+    label: "Started B.Tech at VIT-AP",
+    icon: "🎓",
+    accentVar: "var(--teal)",
+    side: "top",
   },
   {
-    id: "vocalis-pub",
-    year: "2026",
-    type: "Research",
-    title: "VOCALIS",
-    subtitle: "Research Publication Milestone",
-    period: "2026",
-    details:
-      "Authored VOCALIS, a lightweight 462K-parameter neural adapter for synthetic-to-natural speaker embedding adaptation. Published the research on Zenodo, demonstrating improved speaker similarity over Mean Shift and Deep CORAL baselines while generalizing to an unseen TTS system.",
-    accent: "var(--amber)",
+    id: "movate-j",
+    year: "Jun 2024",
+    label: "Movate Technologies Intern",
+    icon: "💼",
+    accentVar: "var(--teal)",
+    side: "bottom",
   },
   {
-    id: "graduation",
+    id: "tensorgo-j",
+    year: "Dec 2025",
+    label: "TensorGo Intern",
+    icon: "💼",
+    accentVar: "var(--teal)",
+    side: "top",
+  },
+  {
+    id: "vocalis-j",
     year: "2026",
-    type: "Milestone",
-    title: "Graduation",
-    subtitle: "B.Tech CS (AI & ML) — VIT-AP University",
-    period: "2026",
-    details:
-      "Graduated with a B.Tech in Computer Science specializing in Artificial Intelligence and Machine Learning, with a strong foundation built through AI/ML research, software engineering, and hands-on projects. Currently exploring opportunities in AI/ML engineering and graduate studies.",
-    cgpa: "8.36",
-    coursework: VIT_COURSEWORK,
-    accent: "var(--amber)",
+    label: "VOCALIS Published",
+    icon: "📄",
+    accentVar: "var(--amber)",
+    side: "bottom",
+  },
+  {
+    id: "graduation-j",
+    year: "2026",
+    label: "Graduated VIT-AP",
+    icon: "🏆",
+    accentVar: "var(--amber)",
+    side: "top",
   },
 ];
 
@@ -194,8 +234,8 @@ const SKILLS = [
 
 const AWARDS = [
   { title: "National Semi-Finalist", org: "Flipkart Grid 7.0", cert: "https://drive.google.com/file/d/1bcFH5JWJAwFCzvhL1ABw1-PVHxP_tMvt/view?usp=drive_link" },
-  { title: "Oracle Certified Generative AI Professional", org: "Oracle", cert: "https://drive.google.com/file/d/1A1mAzZwXh9kxELpkDy9kQ4rOhBkKvENa/view?usp=drive_link" }, 
-  { title: "MongoDB Associate Database Administrator", org: "MongoDB", cert: "https://drive.google.com/file/d/1gmeGLpTcp7-6KDghy8YcquDNe-jZ3pVL/view?usp=drive_link" },   
+  { title: "Oracle Certified Generative AI Professional", org: "Oracle", cert: "https://drive.google.com/file/d/1A1mAzZwXh9kxELpkDy9kQ4rOhBkKvENa/view?usp=drive_link" },
+  { title: "MongoDB Associate Database Administrator", org: "MongoDB", cert: "https://drive.google.com/file/d/1gmeGLpTcp7-6KDghy8YcquDNe-jZ3pVL/view?usp=drive_link" },
 ];
 
 const CONTACT = {
@@ -206,13 +246,15 @@ const CONTACT = {
 };
 
 const NAV_LINKS = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "journey", label: "Journey" },
+  { id: "about",       label: "About" },
+  { id: "experience",  label: "Experience" },
+  { id: "projects",    label: "Projects" },
+  { id: "education",   label: "Education" },
+  { id: "journey",     label: "Journey" },
   { id: "publication", label: "Publication" },
-  { id: "skills", label: "Skills" },
-  { id: "awards", label: "Awards" },
-  { id: "contact", label: "Contact" },
+  { id: "skills",      label: "Skills" },
+  { id: "awards",      label: "Awards" },
+  { id: "contact",     label: "Contact" },
 ];
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.id);
@@ -398,7 +440,186 @@ function CosineViz({ before, after }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   PROJECT COMPONENTS
+   LOGO BADGE
+   - Renders logo with optional white-bg badge for dark logos
+   - Falls back to monogram badge if logo fails or is null
+───────────────────────────────────────────────────────────── */
+
+function LogoBadge({ logo, blackBg, accentVar, monogram, size = "md" }) {
+  const [failed, setFailed] = useState(false);
+
+  const dim = size === "sm" ? 28 : size === "xl" ? 72 : size === "lg" ? 48 : 36;
+  const fontSize = size === "sm" ? 11 : size === "xl" ? 26 : size === "lg" ? 18 : 14;
+
+  if (!logo || failed) {
+    // Monogram fallback
+    return (
+      <div
+        className="logo-monogram"
+        style={{
+          width: dim,
+          height: dim,
+          fontSize: fontSize,
+          background: accentVar,
+          color: "#0B0F14",
+          borderRadius: "50%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontFamily: "'Space Grotesk', sans-serif",
+          fontWeight: 700,
+          flexShrink: 0,
+        }}
+        aria-hidden="true"
+      >
+        {monogram || "?"}
+      </div>
+    );
+  }
+
+  const imgEl = (
+    <img
+      src={logo}
+      alt=""
+      aria-hidden="true"
+      onError={() => setFailed(true)}
+      style={{
+        width: dim,
+        height: dim,
+        objectFit: "contain",
+        display: "block",
+      }}
+    />
+  );
+
+  if (blackBg) {
+    return (
+      <div
+        className="logo-badge-bg"
+        style={{
+          width: dim + 10,
+          height: dim + 10,
+          background: "#FFFFFF",
+          borderRadius: 6,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+          padding: 5,
+        }}
+        aria-hidden="true"
+      >
+        {imgEl}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{ width: dim, height: dim, flexShrink: 0 }}
+      aria-hidden="true"
+    >
+      {imgEl}
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CGPA GAUGE  (radial SVG arc)
+───────────────────────────────────────────────────────────── */
+
+function CgpaGauge({ value, max = 10, accentVar = "var(--amber)" }) {
+  const [ref, visible] = useReveal();
+  const r = 52;
+  const cx = 68;
+  const cy = 68;
+  const circumference = 2 * Math.PI * r;
+  const ratio = value / max;
+  // Only draw 270° of arc (leaving a 90° gap at the bottom)
+  const arcLength = circumference * 0.75;
+  const filled = visible ? arcLength * ratio : 0;
+  // Rotate so gap is at the bottom (start at 135°)
+  const rotation = 135;
+
+  return (
+    <div className="cgpa-gauge-wrap" ref={ref}>
+      <svg
+        width="136"
+        height="136"
+        viewBox="0 0 136 136"
+        className="cgpa-gauge-svg"
+        aria-hidden="true"
+      >
+        {/* Track */}
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke="var(--line)"
+          strokeWidth="8"
+          strokeDasharray={`${arcLength} ${circumference}`}
+          strokeDashoffset={0}
+          strokeLinecap="round"
+          transform={`rotate(${rotation} ${cx} ${cy})`}
+        />
+        {/* Fill */}
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke={accentVar}
+          strokeWidth="8"
+          strokeDasharray={`${filled} ${circumference}`}
+          strokeDashoffset={0}
+          strokeLinecap="round"
+          transform={`rotate(${rotation} ${cx} ${cy})`}
+          style={{
+            transition: "stroke-dasharray 1.4s cubic-bezier(.16,.8,.28,1)",
+            filter: `drop-shadow(0 0 6px ${accentVar})`,
+          }}
+        />
+        {/* Center text */}
+        <text
+          x={cx}
+          y={cy - 6}
+          textAnchor="middle"
+          fill="var(--text)"
+          fontFamily="'IBM Plex Mono', monospace"
+          fontWeight="600"
+          fontSize="20"
+        >
+          {value}
+        </text>
+        <text
+          x={cx}
+          y={cy + 14}
+          textAnchor="middle"
+          fill="var(--muted)"
+          fontFamily="'IBM Plex Mono', monospace"
+          fontSize="11"
+        >
+          / {max}
+        </text>
+        <text
+          x={cx}
+          y={cy + 30}
+          textAnchor="middle"
+          fill="var(--muted)"
+          fontFamily="'IBM Plex Mono', monospace"
+          fontSize="9"
+          letterSpacing="1"
+        >
+          CGPA
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   METRIC CARD
 ───────────────────────────────────────────────────────────── */
 
 function MetricCard({ label, value, accent }) {
@@ -412,34 +633,60 @@ function MetricCard({ label, value, accent }) {
   );
 }
 
-function ExpandedProject({ project, onMinimize, fadeState }) {
-  const isDeepStack = project.id === "deepstack";
+/* ─────────────────────────────────────────────────────────────
+   EXPANDED CARD  (generalized — no hardcoded project id check)
+───────────────────────────────────────────────────────────── */
+
+function ExpandedCard({ item, onMinimize, fadeState, showPeriod = false }) {
+  const hasMetrics = item.metrics && item.metrics.length > 0;
+
   return (
     <div className={`md-exp-content-wrapper fade-${fadeState}`}>
       <div className="md-exp-header">
-        <div className="md-exp-eyebrow" style={{ color: project.accentVar }}>
-          {project.category}
+        <div className="md-exp-eyebrow" style={{ color: item.accentVar }}>
+          {item.category}
         </div>
-        <button
-          className="md-exp-close"
-          onClick={onMinimize}
-          aria-label="Back to grid"
-        >
-          <X size={18} />
-        </button>
+        <div className="md-exp-header-right">
+          {/* Logo top-right in expanded view */}
+          <LogoBadge
+            logo={item.logo}
+            blackBg={item.blackBg}
+            accentVar={item.accentVar}
+            monogram={item.title ? item.title[0] : "?"}
+            size="lg"
+          />
+          <button
+            className="md-exp-close"
+            onClick={onMinimize}
+            aria-label="Back to grid"
+          >
+            <X size={18} />
+          </button>
+        </div>
       </div>
-      <h3 className="md-exp-title">{project.title}</h3>
-      <p className="md-exp-subtitle">{project.subtitle}</p>
 
-      {isDeepStack ? (
+      <h3 className="md-exp-title">{item.title}</h3>
+      <p className="md-exp-subtitle">{item.subtitle}</p>
+
+      {/* Period + duration for experience items */}
+      {showPeriod && item.period && (
+        <div className="md-exp-period-row">
+          <span className="md-exp-period">{item.period}</span>
+          {item.duration && (
+            <span className="duration-chip">{item.duration}</span>
+          )}
+        </div>
+      )}
+
+      {hasMetrics ? (
         <div className="md-exp-content-split">
           <div className="md-exp-details-col">
-            <p className="md-exp-details">{project.details}</p>
-            
+            <p className="md-exp-details">{item.details}</p>
+
             <div className="md-tech-row-horizontal">
               <div className="side-col-label-inline">Tech Stack:</div>
               <div className="md-tech-chips-inline">
-                {project.tech.map((t) => (
+                {item.tech.map((t) => (
                   <span className="tech-chip" key={t}>
                     {t}
                   </span>
@@ -451,12 +698,12 @@ function ExpandedProject({ project, onMinimize, fadeState }) {
             <div className="expanded-metrics-box">
               <div className="side-col-label">Results &amp; Metrics</div>
               <div className="metrics-vertical-list">
-                {project.metrics.map((m) => (
+                {item.metrics.map((m) => (
                   <MetricCard
                     key={m.label}
                     label={m.label}
                     value={m.value}
-                    accent={project.accentVar}
+                    accent={item.accentVar}
                   />
                 ))}
               </div>
@@ -465,12 +712,12 @@ function ExpandedProject({ project, onMinimize, fadeState }) {
         </div>
       ) : (
         <div className="md-exp-content-single">
-          <p className="md-exp-details">{project.details}</p>
-          
+          <p className="md-exp-details">{item.details}</p>
+
           <div className="md-tech-row-horizontal">
             <div className="side-col-label-inline">Tech Stack:</div>
             <div className="md-tech-chips-inline">
-              {project.tech.map((t) => (
+              {item.tech.map((t) => (
                 <span className="tech-chip" key={t}>
                   {t}
                 </span>
@@ -480,11 +727,11 @@ function ExpandedProject({ project, onMinimize, fadeState }) {
         </div>
       )}
 
-      {/* Action buttons shifted to the very bottom */}
+      {/* Action buttons */}
       <div className="md-actions-bottom">
-        {project.github && (
+        {item.github && (
           <a
-            href={project.github}
+            href={item.github}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-card"
@@ -492,9 +739,9 @@ function ExpandedProject({ project, onMinimize, fadeState }) {
             <Github size={15} /> View Code
           </a>
         )}
-        {project.live && (
+        {item.live && (
           <a
-            href={project.live}
+            href={item.live}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-card"
@@ -507,32 +754,58 @@ function ExpandedProject({ project, onMinimize, fadeState }) {
   );
 }
 
-function MiniCard({ project, onClick, isSidebar }) {
+/* ─────────────────────────────────────────────────────────────
+   MINI CARD  (collapsed card — generalized)
+───────────────────────────────────────────────────────────── */
+
+function MiniCard({ item, onClick, isSidebar, showPeriod = false }) {
   return (
     <button
       className={`md-mini ${isSidebar ? "md-mini-sidebar" : ""}`}
       onClick={onClick}
-      style={{ "--mini-acc": project.accentVar }}
-      aria-label={`Expand ${project.title}`}
+      style={{ "--mini-acc": item.accentVar }}
+      aria-label={`Expand ${item.title}`}
     >
       <div className="md-mini-head">
         <span
           className="md-mini-eyebrow"
-          style={{ color: project.accentVar }}
+          style={{ color: item.accentVar }}
         >
-          {project.category}
+          {item.category}
         </span>
-        <span className="md-mini-arrow">→</span>
+        <div className="md-mini-head-right">
+          {/* Logo center-right on collapsed card */}
+          {item.logo !== undefined && (
+            <LogoBadge
+              logo={item.logo}
+              blackBg={item.blackBg}
+              accentVar={item.accentVar}
+              monogram={item.title ? item.title[0] : "?"}
+              size="sm"
+            />
+          )}
+          <span className="md-mini-arrow">→</span>
+        </div>
       </div>
-      <div className="md-mini-title">{project.title}</div>
-      <div className="md-mini-summary">{project.summary}</div>
-      
-      {!isSidebar && project.subtitle && (
-        <div className="md-mini-subtitle">{project.subtitle}</div>
+      <div className="md-mini-title">{item.title}</div>
+      <div className="md-mini-summary">{item.summary}</div>
+
+      {!isSidebar && item.subtitle && (
+        <div className="md-mini-subtitle">{item.subtitle}</div>
+      )}
+
+      {/* Period + duration chip for experience items */}
+      {showPeriod && item.period && (
+        <div className="md-mini-period-row">
+          <span className="md-mini-period">{item.period}</span>
+          {item.duration && (
+            <span className="duration-chip duration-chip-sm">{item.duration}</span>
+          )}
+        </div>
       )}
 
       <div className="md-mini-chips">
-        {project.tech.slice(0, isSidebar ? 3 : 5).map((t) => (
+        {item.tech.slice(0, isSidebar ? 3 : 5).map((t) => (
           <span className="tech-chip-sm" key={t}>
             {t}
           </span>
@@ -541,22 +814,29 @@ function MiniCard({ project, onClick, isSidebar }) {
     </button>
   );
 }
-function ProjectMasterDetail({ projects }) {
+
+/* ─────────────────────────────────────────────────────────────
+   MASTER DETAIL
+   layoutMode:
+     "sidebar"   — expanded left 65%, siblings stacked right 35% (Projects)
+     "row-below" — expanded full width top, siblings share row below (Experience)
+───────────────────────────────────────────────────────────── */
+
+function MasterDetail({ items, layoutMode = "sidebar", showPeriod = false }) {
   const [expandedId, setExpandedId] = useState(null);
-  
-  const [activeProject, setActiveProject] = useState(null);
+  const [activeItem, setActiveItem] = useState(null);
   const [fadeState, setFadeState] = useState("in");
 
   useEffect(() => {
     if (expandedId) {
-      const nextProject = projects.find((p) => p.id === expandedId);
-      if (!activeProject) {
-        setActiveProject(nextProject);
+      const next = items.find((p) => p.id === expandedId);
+      if (!activeItem) {
+        setActiveItem(next);
         setFadeState("in");
       } else {
         setFadeState("out");
         const timer = setTimeout(() => {
-          setActiveProject(nextProject);
+          setActiveItem(next);
           setFadeState("in");
         }, 320);
         return () => clearTimeout(timer);
@@ -564,11 +844,12 @@ function ProjectMasterDetail({ projects }) {
     } else {
       setFadeState("out");
       const timer = setTimeout(() => {
-        setActiveProject(null);
+        setActiveItem(null);
       }, 320);
       return () => clearTimeout(timer);
     }
-  }, [expandedId, projects, activeProject]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expandedId]);
 
   const handleMinimize = (e) => {
     e.stopPropagation();
@@ -579,111 +860,211 @@ function ProjectMasterDetail({ projects }) {
     setExpandedId(id);
   };
 
-  const minis = projects.filter((p) => p.id !== expandedId);
+  const minis = items.filter((p) => p.id !== expandedId);
+
+  const isRowBelow = layoutMode === "row-below";
+
+  // ── DESKTOP LAYOUT ──────────────────────────────────────────
+
+  const desktopLayout = isRowBelow ? (
+    <div className={`md-row-below-layout ${expandedId ? "has-expanded" : "all-collapsed"}`}>
+      <div
+        className="md-exp-panel-wrapper"
+        style={{
+          maxHeight: expandedId ? "1000px" : "0px",
+          opacity: expandedId ? 1 : 0,
+          marginBottom: expandedId ? "18px" : "0px",
+          transition: "max-height 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1), margin-bottom 0.45s cubic-bezier(0.25, 1, 0.5, 1)",
+          overflow: "hidden"
+        }}
+      >
+        <div
+          className="md-exp-panel"
+          style={{ borderColor: activeItem?.accentVar || "var(--teal)" }}
+        >
+          {activeItem && (
+            <ExpandedCard
+              item={activeItem}
+              onMinimize={handleMinimize}
+              fadeState={fadeState}
+              showPeriod={showPeriod}
+            />
+          )}
+        </div>
+      </div>
+      <div
+        className="md-row-below-siblings"
+        style={{
+          display: "grid",
+          gap: "18px",
+          gridTemplateColumns: expandedId ? "1fr" : "1fr 1fr",
+          transition: "grid-template-columns 0.55s cubic-bezier(0.25, 1, 0.5, 1)"
+        }}
+      >
+        {items.map((p) => {
+          const isThisExpanded = p.id === expandedId;
+          return (
+            <div
+              key={p.id}
+              style={{
+                maxHeight: isThisExpanded ? "0px" : "400px",
+                opacity: isThisExpanded ? 0 : 1,
+                marginBottom: isThisExpanded ? "-18px" : "0px",
+                overflow: "hidden",
+                pointerEvents: isThisExpanded ? "none" : "auto",
+                transition: "max-height 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), margin-bottom 0.55s cubic-bezier(0.25, 1, 0.5, 1)"
+              }}
+            >
+              <MiniCard
+                item={p}
+                onClick={() => handleExpand(p.id)}
+                isSidebar={false}
+                showPeriod={showPeriod}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  ) : !expandedId ? (
+    // Grid view: 2-column grid
+    <div className="projects-grid grid-2x2">
+      {items.map((p, i) => (
+        <Reveal key={p.id} delay={i * 50}>
+          <MiniCard
+            item={p}
+            onClick={() => handleExpand(p.id)}
+            isSidebar={false}
+            showPeriod={showPeriod}
+          />
+        </Reveal>
+      ))}
+    </div>
+  ) : layoutMode === "sidebar" ? (
+    // SIDEBAR mode: expanded left, narrow stack right (Projects)
+    <div className="projects-grid grid-split">
+      <div
+        className="md-exp-panel"
+        style={{ borderColor: activeItem?.accentVar || "var(--teal)" }}
+      >
+        {activeItem && (
+          <ExpandedCard
+            item={activeItem}
+            onMinimize={handleMinimize}
+            fadeState={fadeState}
+            showPeriod={showPeriod}
+          />
+        )}
+      </div>
+      <div className="md-stack">
+        {minis.map((p) => (
+          <MiniCard
+            key={p.id}
+            item={p}
+            onClick={() => handleExpand(p.id)}
+            isSidebar={true}
+            showPeriod={showPeriod}
+          />
+        ))}
+      </div>
+    </div>
+  ) : null;
 
   return (
     <>
-      {/* Desktop master-detail / 2x2 grid */}
+      {/* Desktop */}
       <div className={`md-layout-container ${expandedId ? "is-split" : "is-grid-2x2"}`}>
-        {!expandedId ? (
-          <div className="projects-grid grid-2x2">
-            {projects.map((p, i) => (
-              <Reveal key={p.id} delay={i * 50}>
-                <MiniCard
-                  project={p}
-                  onClick={() => handleExpand(p.id)}
-                  isSidebar={false}
-                />
-              </Reveal>
-            ))}
-          </div>
-        ) : (
-          <div className="projects-grid grid-split">
-            <div
-              className="md-exp-panel"
-              style={{ borderColor: activeProject?.accentVar || "var(--teal)" }}
-            >
-              {activeProject && (
-                <ExpandedProject
-                  project={activeProject}
-                  onMinimize={handleMinimize}
-                  fadeState={fadeState}
-                />
-              )}
-            </div>
-            <div className="md-stack">
-              {minis.map((p) => (
-                <MiniCard
-                  key={p.id}
-                  project={p}
-                  onClick={() => handleExpand(p.id)}
-                  isSidebar={true}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        {desktopLayout}
       </div>
 
       {/* Mobile stacked accordions */}
       <div className="md-mobile">
-        {projects.map((p, i) => (
-          <MobileProjectCard key={p.id} project={p} defaultOpen={i === 0} />
+        {items.map((p, i) => (
+          <MobileAccordionCard
+            key={p.id}
+            item={p}
+            defaultOpen={i === 0}
+            showPeriod={showPeriod}
+          />
         ))}
       </div>
     </>
   );
 }
 
-function MobileProjectCard({ project, defaultOpen }) {
+/* ─────────────────────────────────────────────────────────────
+   MOBILE ACCORDION CARD  (generalized for Projects + Experience)
+───────────────────────────────────────────────────────────── */
+
+function MobileAccordionCard({ item, defaultOpen, showPeriod = false }) {
   const [open, setOpen] = useState(defaultOpen);
-  const isDeepStack = project.id === "deepstack";
-  
+  const hasMetrics = item.metrics && item.metrics.length > 0;
+
   return (
     <div
       className={`mob-card ${open ? "mob-card-open" : ""}`}
-      style={{ "--mob-acc": project.accentVar }}
+      style={{ "--mob-acc": item.accentVar }}
     >
       <button
         className="mob-card-head"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <div>
-          <div className="mob-eyebrow" style={{ color: project.accentVar }}>
-            {project.category}
+        <div className="mob-card-head-info">
+          <div className="mob-eyebrow" style={{ color: item.accentVar }}>
+            {item.category}
           </div>
-          <div className="mob-title">{project.title}</div>
-          <div className="mob-summary">{project.summary}</div>
+          <div className="mob-title">{item.title}</div>
+          <div className="mob-summary">{item.summary}</div>
+          {showPeriod && item.period && (
+            <div className="mob-period-row">
+              <span className="mob-period">{item.period}</span>
+              {item.duration && (
+                <span className="duration-chip duration-chip-sm">{item.duration}</span>
+              )}
+            </div>
+          )}
         </div>
-        <ChevronDown
-          className={`mob-chevron ${open ? "mob-chevron-open" : ""}`}
-          size={18}
-        />
+        <div className="mob-card-head-aside">
+          {item.logo !== undefined && (
+            <LogoBadge
+              logo={item.logo}
+              blackBg={item.blackBg}
+              accentVar={item.accentVar}
+              monogram={item.title ? item.title[0] : "?"}
+              size="sm"
+            />
+          )}
+          <ChevronDown
+            className={`mob-chevron ${open ? "mob-chevron-open" : ""}`}
+            size={18}
+          />
+        </div>
       </button>
       <div className="mob-body-wrap">
         <div className="mob-body">
           <div className="mob-body-inner">
-            <p className="mob-details">{project.details}</p>
-            
+            <p className="mob-details">{item.details}</p>
+
             <div className="mob-split-content">
-              {isDeepStack && project.metrics && project.metrics.length > 0 && (
+              {/* Generalized metrics: any item with non-empty metrics array */}
+              {hasMetrics && (
                 <div className="metrics-row" style={{ marginBottom: 16 }}>
-                  {project.metrics.map((m) => (
+                  {item.metrics.map((m) => (
                     <MetricCard
                       key={m.label}
                       label={m.label}
                       value={m.value}
-                      accent={project.accentVar}
+                      accent={item.accentVar}
                     />
                   ))}
                 </div>
               )}
-              
+
               <div className="md-tech-row-horizontal" style={{ marginBottom: 20 }}>
                 <div className="side-col-label-inline">Tech Stack:</div>
                 <div className="md-tech-chips-inline">
-                  {project.tech.map((t) => (
+                  {item.tech.map((t) => (
                     <span className="tech-chip" key={t}>
                       {t}
                     </span>
@@ -693,9 +1074,9 @@ function MobileProjectCard({ project, defaultOpen }) {
             </div>
 
             <div className="md-actions-bottom" style={{ marginTop: 12 }}>
-              {project.github && (
+              {item.github && (
                 <a
-                  href={project.github}
+                  href={item.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-card"
@@ -703,9 +1084,9 @@ function MobileProjectCard({ project, defaultOpen }) {
                   <Github size={15} /> View Code
                 </a>
               )}
-              {project.live && (
+              {item.live && (
                 <a
-                  href={project.live}
+                  href={item.live}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-card"
@@ -722,73 +1103,41 @@ function MobileProjectCard({ project, defaultOpen }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   JOURNEY NODE
+   EDUCATION CARD  (static — no expand/collapse)
 ───────────────────────────────────────────────────────────── */
 
-function JourneyNode({ node, index, isOpen, onToggle }) {
-  const [ref, visible] = useReveal();
-
+function EducationCard({ edu }) {
   return (
-    <div
-      ref={ref}
-      className="journey-item"
-      role="listitem"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(16px)",
-        transition: `opacity 0.6s ease ${index * 90}ms, transform 0.6s ease ${index * 90}ms`,
-      }}
-    >
-      <div
-        className="journey-dot"
-        style={{ borderColor: node.accent }}
-        aria-hidden="true"
-      />
-      <div className="journey-year-label">{node.year}</div>
-      <div
-        className={`journey-card ${isOpen ? "journey-card-open" : ""}`}
-        role="button"
-        tabIndex={0}
-        onClick={onToggle}
-        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onToggle()}
-        aria-expanded={isOpen}
-        style={{ "--jacc": node.accent }}
-      >
-        <div className="journey-card-head">
-          <div className="journey-card-info">
-            <div className="journey-type">{node.type}</div>
-            <div className="journey-title">{node.title}</div>
-            <div className="journey-subtitle">{node.subtitle}</div>
-            <div className="journey-period">{node.period}</div>
-          </div>
-          <ChevronDown
-            className="journey-chevron"
-            size={16}
-            style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-          />
+    <div className="edu-card">
+      <div className="edu-card-text">
+        <div className="edu-eyebrow">Education</div>
+        <h3 className="edu-title">{edu.title}</h3>
+        <p className="edu-degree">{edu.degree}</p>
+        <div className="edu-period-row">
+          <span className="edu-period">{edu.period}</span>
         </div>
-        <div className="journey-body-wrap">
-          <div className="journey-body">
-            <div className="journey-detail-wrap">
-              <p className="journey-detail">{node.details}</p>
-              {node.cgpa && (
-                <div className="journey-cgpa-row">
-                  <span className="journey-cgpa-label">CGPA</span>
-                  <span className="journey-cgpa-value">{node.cgpa} / 10</span>
-                </div>
-              )}
-              {node.coursework && node.coursework.length > 0 && (
-                <div className="journey-coursework">
-                  <div className="journey-cw-label">Relevant Coursework</div>
-                  <div className="journey-cw-chips">
-                    {node.coursework.map((c) => (
-                      <span className="tech-chip" key={c}>{c}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
+      </div>
+      
+      <div className="edu-card-logo-center">
+        <LogoBadge
+          logo={edu.logo}
+          blackBg={edu.blackBg}
+          accentVar={edu.accentVar}
+          monogram={edu.title ? edu.title[0] : "V"}
+          size="xl"
+        />
+      </div>
+
+      <div className="edu-card-gauge">
+        <CgpaGauge value={edu.cgpa} max={edu.cgpaMax} accentVar={edu.accentVar} />
+      </div>
+
+      <div className="edu-coursework-bottom">
+        <div className="edu-cw-label">Relevant Coursework</div>
+        <div className="edu-cw-chips">
+          {edu.coursework.map((c) => (
+            <span className="tech-chip" key={c}>{c}</span>
+          ))}
         </div>
       </div>
     </div>
@@ -796,24 +1145,64 @@ function JourneyNode({ node, index, isOpen, onToggle }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   STICKY HEADER COMPONENT
+   JOURNEY STRIP  (alternating vertical timeline)
 ───────────────────────────────────────────────────────────── */
-function StickyHeader({ num, title, accent }) {
-  // Extract number from inputs like "01 //"
-  const cleanNum = num.replace(/\s*\/\/\s*/g, '');
+
+function JourneyStrip({ milestones }) {
   return (
-    <div className="section-sticky" style={{ "--sticky-acc": accent }} aria-hidden="true">
-      <div className="wrap sticky-content">
-        <div className="sticky-badge">
-          <span className="sticky-dot" />
-          <span className="sticky-num">{cleanNum}</span>
-        </div>
-        <span className="sticky-title">{title}</span>
+    <div className="jstrip-outer" role="list" aria-label="Career journey milestones">
+      <div className="jstrip-track">
+        {/* Central vertical spine */}
+        <div className="jstrip-spine" aria-hidden="true" />
+        {milestones.map((m, i) => (
+          <div
+            key={m.id}
+            className={`jstrip-item jstrip-item-${m.side}`}
+            role="listitem"
+            style={{ animationDelay: `${i * 120}ms` }}
+          >
+            <div className={`jstrip-content jstrip-content-${m.side}`}>
+              <div className="jstrip-year" style={{ color: m.accentVar }}>
+                {m.year}
+              </div>
+              <div className="jstrip-label">{m.label}</div>
+            </div>
+            <div
+              className="jstrip-node"
+              style={{ borderColor: m.accentVar, boxShadow: `0 0 14px ${m.accentVar}55` }}
+            >
+              <span className="jstrip-icon">{m.icon}</span>
+            </div>
+            <div className={`jstrip-connector jstrip-connector-${m.side}`} />
+          </div>
+        ))}
       </div>
-      <div className="sticky-bar" />
     </div>
   );
 }
+
+/* ─────────────────────────────────────────────────────────────
+   STICKY HEADER  (aria-labelledby fix: real visible h2)
+───────────────────────────────────────────────────────────── */
+
+function StickyHeader({ num, title, accent, headingId }) {
+  const cleanNum = num.replace(/\s*\/\/\s*/g, "");
+  return (
+    <div className="section-sticky" style={{ "--sticky-acc": accent }}>
+      <div className="wrap sticky-content">
+        <div className="sticky-badge" aria-hidden="true">
+          <span className="sticky-dot" />
+          <span className="sticky-num">{cleanNum}</span>
+        </div>
+        <h2 id={headingId} className="sticky-title">
+          {title}
+        </h2>
+      </div>
+      <div className="sticky-bar" aria-hidden="true" />
+    </div>
+  );
+}
+
 /* ─────────────────────────────────────────────────────────────
    MAIN PORTFOLIO
 ───────────────────────────────────────────────────────────── */
@@ -821,7 +1210,6 @@ function StickyHeader({ num, title, accent }) {
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copiedField, setCopiedField] = useState(null);
-  const [expandedJourneyId, setExpandedJourneyId] = useState(null);
   const scrollProgress = useScrollProgress();
   const scrolled = useScrolled();
   const activeSection = useActiveSection();
@@ -909,10 +1297,10 @@ export default function Portfolio() {
           font-size: 18px; letter-spacing: 0.5px; color: var(--text); text-decoration: none;
         }
         .brand span { color: var(--teal); }
-        .nav-links { display: flex; gap: 28px; }
+        .nav-links { display: flex; gap: 22px; }
         .nav-link {
           background: none; border: none; color: var(--muted);
-          font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+          font-family: 'IBM Plex Mono', monospace; font-size: 12px;
           letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase;
           transition: color 0.25s ease; padding: 6px 0;
           position: relative;
@@ -945,9 +1333,10 @@ export default function Portfolio() {
             display: flex; flex-direction: column; gap: 0;
             position: absolute; top: 100%; left: 0; right: 0;
             background: var(--panel); border-bottom: 1px solid var(--line);
+            z-index: 49;
           }
           .nav-links.mobile-open .nav-link {
-            padding: 16px 24px; text-align: left; border-top: 1px solid var(--line);
+            padding: 14px 24px; text-align: left; border-top: 1px solid var(--line);
           }
           .nav-links.mobile-open .nav-link::after { display: none; }
         }
@@ -974,6 +1363,11 @@ export default function Portfolio() {
         }
         .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
         .hero-sig { opacity: 0.9; }
+
+        @media (max-width: 760px) {
+          .hero { padding: 64px 0 32px; }
+          .hero-tags { font-size: 13px; }
+        }
 
         /* ── BUTTONS ── */
         .btn-primary {
@@ -1042,7 +1436,6 @@ export default function Portfolio() {
           font-weight: 500;
           color: var(--sticky-acc, var(--teal));
           box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
-          position: relative;
         }
         .sticky-dot {
           width: 6px;
@@ -1052,6 +1445,7 @@ export default function Portfolio() {
           box-shadow: 0 0 8px var(--sticky-acc, var(--teal));
           display: inline-block;
         }
+        .sticky-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
         .sticky-title {
           font-family: 'Space Grotesk', sans-serif;
           font-size: 15px;
@@ -1080,7 +1474,7 @@ export default function Portfolio() {
         }
         .about-text strong { color: var(--text); font-weight: 600; }
 
-        /* ── PROJECTS MASTER-DETAIL ── */
+        /* ── PROJECTS / EXPERIENCE MASTER-DETAIL ── */
         .md-layout-container {
           min-height: 520px;
           transition: all 0.55s cubic-bezier(0.25, 1, 0.5, 1);
@@ -1102,17 +1496,61 @@ export default function Portfolio() {
         .grid-2x2 {
           grid-template-columns: 1fr 1fr;
         }
+        /* SIDEBAR mode (Projects): 65/35 split */
         .grid-split {
           grid-template-columns: 65fr 35fr;
           align-items: stretch;
         }
+        /* ROW-BELOW mode (Experience): expanded full-width, siblings below */
+        .md-row-below-layout {
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+        }
+        .md-row-below-siblings {
+          display: grid;
+          gap: 18px;
+          grid-template-columns: repeat(var(--sibling-count, 1), 1fr);
+          transition: grid-template-columns 0.5s cubic-bezier(0.25,1,0.5,1);
+          overflow: hidden;
+          max-height: 2000px;
+          transition: max-height 0.55s cubic-bezier(0.25,1,0.5,1), opacity 0.4s ease, gap 0.4s ease;
+          opacity: 1;
+        }
+        .md-row-below-empty {
+          max-height: 0;
+          opacity: 0;
+          gap: 0;
+          pointer-events: none;
+        }
         .md-exp-panel {
           background: var(--panel); border: 2px solid var(--teal);
           border-radius: 6px; padding: 28px 32px;
-          transition: border-color 0.4s ease;
+          border-color: var(--teal);
           display: flex; flex-direction: column;
           min-height: 500px;
-          animation: panelFadeIn 0.55s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+          overflow: hidden;
+          /* Smooth expansion */
+          max-height: 0;
+          opacity: 0;
+          padding-top: 0;
+          padding-bottom: 0;
+          transition:
+            max-height 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+            opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+            border-color 0.4s ease,
+            padding 0.4s ease;
+        }
+        /* When an item is expanded */
+        .is-split .md-exp-panel {
+          max-height: 2000px;
+          opacity: 1;
+          padding: 28px 32px;
+        }
+        .md-row-below-layout .md-exp-panel {
+          max-height: 2000px;
+          opacity: 1;
+          padding: 28px 32px;
         }
         .md-exp-content-wrapper {
           transition: opacity 0.38s cubic-bezier(0.25, 1, 0.5, 1), transform 0.38s cubic-bezier(0.25, 1, 0.5, 1);
@@ -1138,7 +1576,10 @@ export default function Portfolio() {
         }
 
         .md-exp-header {
-          display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+          display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;
+        }
+        .md-exp-header-right {
+          display: flex; align-items: center; gap: 10px; flex-shrink: 0;
         }
         .md-exp-eyebrow {
           font-family: 'IBM Plex Mono', monospace; font-size: 11px;
@@ -1150,8 +1591,15 @@ export default function Portfolio() {
         }
         .md-exp-close:hover { color: var(--teal); }
         .md-exp-title { font-size: 26px; font-weight: 700; margin: 0 0 4px; }
-        .md-exp-subtitle { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
-        
+        .md-exp-subtitle { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+
+        .md-exp-period-row {
+          display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+        }
+        .md-exp-period {
+          font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted);
+        }
+
         .md-exp-content-split { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; flex: 1; align-items: start; }
         @media (max-width: 900px) {
           .md-exp-content-split { grid-template-columns: 1fr; gap: 20px; }
@@ -1183,11 +1631,6 @@ export default function Portfolio() {
           margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 6px;
         }
         .metrics-vertical-list { display: flex; flex-direction: column; gap: 10px; }
-        .vertical-tech-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px; }
-        .vertical-tech-list { display: flex; flex-direction: column; gap: 8px; }
-        .vertical-tech-item { display: flex; align-items: center; gap: 10px; }
-        .tech-dot { width: 6px; height: 6px; border-radius: 50%; }
-        .tech-name { font-size: 13.5px; color: var(--text); }
 
         /* Metric cards */
         .metrics-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -1205,8 +1648,6 @@ export default function Portfolio() {
           letter-spacing: 1px; color: var(--muted); margin-top: 4px;
         }
 
-        .md-tech-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-        
         .md-actions-bottom {
           display: flex;
           gap: 10px;
@@ -1216,7 +1657,7 @@ export default function Portfolio() {
           border-top: 1px solid var(--line);
         }
 
-        /* Mini cards stack */
+        /* Mini cards stack (sidebar) */
         .md-stack { display: flex; flex-direction: column; gap: 12px; }
         .md-stack > button {
           animation: mdFadeIn 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
@@ -1239,7 +1680,12 @@ export default function Portfolio() {
         .md-mini-sidebar:hover {
           transform: translateX(3px) translateY(0);
         }
-        .md-mini-head { display: flex; justify-content: space-between; align-items: center; }
+        .md-mini-head {
+          display: flex; justify-content: space-between; align-items: center;
+        }
+        .md-mini-head-right {
+          display: flex; align-items: center; gap: 8px;
+        }
         .md-mini-eyebrow {
           font-family: 'IBM Plex Mono', monospace; font-size: 10px;
           letter-spacing: 1.5px; text-transform: uppercase;
@@ -1255,12 +1701,30 @@ export default function Portfolio() {
           color: var(--muted); border: 1px solid var(--line);
           padding: 3px 7px; border-radius: 3px;
         }
+        .md-mini-period-row {
+          display: flex; align-items: center; gap: 6px; margin-top: 2px;
+        }
+        .md-mini-period {
+          font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted);
+        }
 
-        /* Mobile project layout */
+        /* Duration chip */
+        .duration-chip {
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 10.5px; color: var(--teal);
+          border: 1px solid rgba(62, 217, 196, 0.35);
+          background: rgba(62, 217, 196, 0.06);
+          padding: 2px 8px; border-radius: 100px;
+          letter-spacing: 0.3px;
+        }
+        .duration-chip-sm { font-size: 9.5px; padding: 1px 6px; }
+
+        /* Mobile project/experience layout */
         .md-mobile { display: none; flex-direction: column; gap: 12px; }
         @media (max-width: 760px) {
           .md-layout-container { display: none; }
           .md-mobile { display: flex; }
+          .grid-2x2 { grid-template-columns: 1fr; }
         }
 
         .mob-card {
@@ -1274,14 +1738,24 @@ export default function Portfolio() {
           display: flex; justify-content: space-between; align-items: flex-start;
           gap: 12px; color: inherit;
         }
+        .mob-card-head-info { flex: 1; min-width: 0; }
+        .mob-card-head-aside {
+          display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-top: 2px;
+        }
         .mob-eyebrow {
           font-family: 'IBM Plex Mono', monospace; font-size: 10px;
           letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px;
         }
         .mob-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
         .mob-summary { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+        .mob-period-row {
+          display: flex; align-items: center; gap: 6px; margin-top: 6px;
+        }
+        .mob-period {
+          font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted);
+        }
         .mob-chevron {
-          color: var(--muted); flex-shrink: 0; margin-top: 4px;
+          color: var(--muted); flex-shrink: 0;
           transition: transform 0.3s, color 0.2s;
         }
         .mob-chevron-open { transform: rotate(180deg) !important; color: var(--mob-acc, var(--teal)); }
@@ -1301,90 +1775,189 @@ export default function Portfolio() {
         }
         .tech-chip:hover { border-color: var(--teal); color: var(--teal); }
 
-        /* ── JOURNEY TIMELINE ── */
-        .journey-track { position: relative; padding-left: 44px; margin-top: 8px; }
-        .journey-track::before {
-          content: ''; position: absolute; left: 14px; top: 20px; bottom: 20px;
-          width: 2px; background: var(--line);
+        /* ── EDUCATION CARD ── */
+        .edu-card {
+          background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);
+          border: 1px solid var(--line); border-radius: 6px;
+          padding: 36px 40px;
+          display: grid;
+          grid-template-columns: 1fr auto auto;
+          gap: 40px;
+          align-items: center;
         }
-        .journey-item { position: relative; margin-bottom: 24px; }
-        .journey-item:last-child { margin-bottom: 0; }
-        .journey-dot {
-          position: absolute; left: -36px; top: 22px;
-          width: 14px; height: 14px; border-radius: 50%;
-          background: var(--ink); border: 2px solid var(--teal); z-index: 1;
-        }
-        .journey-year-label {
-          font-family: 'IBM Plex Mono', monospace; font-size: 11px;
-          color: var(--amber); letter-spacing: 1px; text-transform: uppercase;
-          margin-bottom: 7px;
-        }
-        .journey-card {
-          background: var(--panel); border: 1px solid var(--line);
-          border-radius: 6px; padding: 18px 22px;
-          cursor: pointer; transition: border-color 0.2s; outline: none;
-        }
-        .journey-card:hover { border-color: var(--jacc, var(--teal)); }
-        .journey-card-open { border-color: var(--jacc, var(--teal)) !important; }
-        .journey-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-        .journey-card-head {
-          display: flex; justify-content: space-between;
-          align-items: flex-start; gap: 12px;
-        }
-        .journey-card-info { flex: 1; }
-        .journey-type {
-          font-family: 'IBM Plex Mono', monospace; font-size: 10px;
-          letter-spacing: 1.5px; text-transform: uppercase;
-          color: var(--jacc, var(--teal)); margin-bottom: 4px;
-        }
-        .journey-title { font-size: 17px; font-weight: 600; margin-bottom: 2px; }
-        .journey-subtitle { color: var(--muted); font-size: 13.5px; margin-bottom: 4px; }
-        .journey-period {
-          font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted);
-        }
-        .journey-chevron {
-          color: var(--muted); flex-shrink: 0; margin-top: 2px;
-          transition: transform 0.3s ease, color 0.2s;
-        }
-        .journey-card-open .journey-chevron { color: var(--jacc, var(--teal)); }
-        .journey-body-wrap {
-          display: grid; grid-template-rows: 0fr;
-          transition: grid-template-rows 0.35s ease;
-        }
-        .journey-card-open .journey-body-wrap { grid-template-rows: 1fr; }
-        .journey-body { overflow: hidden; }
-        .journey-detail-wrap {
-          padding-top: 14px;
-          border-top: 1px solid var(--line);
-          margin-top: 14px;
-        }
-        .journey-detail {
-          color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 0 14px;
-        }
-        .journey-cgpa-row {
-          display: flex; align-items: center; gap: 10px;
-          margin-bottom: 16px;
-        }
-        .journey-cgpa-label {
-          font-family: 'IBM Plex Mono', monospace; font-size: 11px;
-          letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
-        }
-        .journey-cgpa-value {
-          font-family: 'IBM Plex Mono', monospace; font-size: 15px;
-          font-weight: 600; color: var(--teal);
-        }
-        .journey-coursework { margin-bottom: 6px; }
-        .journey-cw-label {
-          font-family: 'IBM Plex Mono', monospace; font-size: 11px;
-          letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
-          margin-bottom: 10px;
-        }
-        .journey-cw-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-
         @media (max-width: 760px) {
-          .journey-track { padding-left: 32px; }
-          .journey-dot { left: -26px; width: 12px; height: 12px; top: 20px; }
-          .journey-track::before { left: 10px; }
+          .edu-card {
+            grid-template-columns: 1fr;
+            padding: 24px;
+            gap: 24px;
+          }
+          .edu-card-logo-center {
+            justify-content: center;
+            margin: 12px 0;
+          }
+          .edu-card-gauge { display: flex; justify-content: center; }
+          .edu-coursework-bottom {
+            margin-top: 0;
+          }
+        }
+        .edu-card-text { flex: 1; }
+        .edu-card-logo-center {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 0 10px;
+        }
+        .edu-eyebrow {
+          font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+          letter-spacing: 1.5px; text-transform: uppercase; color: var(--amber);
+          margin-bottom: 8px;
+        }
+        .edu-title { font-size: 26px; font-weight: 700; margin: 0 0 6px; }
+        .edu-degree { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
+        .edu-period-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+        .edu-period {
+          font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted);
+        }
+        .edu-coursework-bottom { grid-column: 1 / -1; margin-top: 12px; }
+        .edu-cw-label {
+          font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+          letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+          margin-bottom: 12px;
+        }
+        .edu-cw-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .edu-card-gauge { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+        /* CGPA gauge */
+        .cgpa-gauge-wrap { display: flex; justify-content: center; }
+        .cgpa-gauge-svg { display: block; }
+
+        /* ── JOURNEY STRIP (alternating vertical timeline) ── */
+        .jstrip-outer {
+          padding: 20px 0 40px;
+          position: relative;
+        }
+        .jstrip-track {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          max-width: 700px;
+          margin: 0 auto;
+        }
+        /* Central vertical spine */
+        .jstrip-spine {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 2px;
+          background: linear-gradient(180deg, var(--teal) 0%, var(--line) 50%, var(--amber) 100%);
+          z-index: 0;
+        }
+        .jstrip-item {
+          position: relative;
+          display: flex;
+          align-items: center;
+          z-index: 1;
+          margin-bottom: 48px;
+          animation: jstripFadeIn 0.6s cubic-bezier(0.25,1,0.5,1) both;
+        }
+        .jstrip-item:last-child { margin-bottom: 0; }
+        /* Top side: content right, node left of center */
+        .jstrip-item-top {
+          flex-direction: row;
+          justify-content: flex-end;
+          padding-right: calc(50% + 36px);
+        }
+        /* Bottom side: node right of center, content left */
+        .jstrip-item-bottom {
+          flex-direction: row-reverse;
+          justify-content: flex-end;
+          padding-left: calc(50% + 36px);
+        }
+        .jstrip-content {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 4px;
+          max-width: 220px;
+        }
+        .jstrip-content-bottom {
+          align-items: flex-start;
+        }
+        .jstrip-node {
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 52px;
+          height: 52px;
+          border-radius: 50%;
+          background: var(--panel-2);
+          border: 2px solid var(--teal);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          z-index: 2;
+          cursor: default;
+        }
+        .jstrip-item:hover .jstrip-node {
+          transform: translateX(-50%) scale(1.15);
+        }
+        .jstrip-icon {
+          font-size: 22px;
+          line-height: 1;
+        }
+        .jstrip-connector {
+          position: absolute;
+          top: 50%;
+          height: 2px;
+          width: calc(50% - 26px);
+          background: linear-gradient(90deg, var(--line), transparent);
+          transform: translateY(-50%);
+          z-index: 1;
+        }
+        .jstrip-connector-top {
+          right: calc(50% + 26px);
+          background: linear-gradient(to left, var(--line) 0%, transparent 100%);
+        }
+        .jstrip-connector-bottom {
+          left: calc(50% + 26px);
+          background: linear-gradient(to right, var(--line) 0%, transparent 100%);
+        }
+        .jstrip-year {
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 11px;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          font-weight: 700;
+        }
+        .jstrip-label {
+          font-size: 13.5px;
+          color: var(--muted);
+          line-height: 1.4;
+          font-weight: 500;
+        }
+        @keyframes jstripFadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 600px) {
+          .jstrip-spine { left: 28px; }
+          .jstrip-item-top, .jstrip-item-bottom {
+            flex-direction: row;
+            padding-right: 0;
+            padding-left: 72px;
+          }
+          .jstrip-content, .jstrip-content-bottom {
+            align-items: flex-start;
+            max-width: 100%;
+          }
+          .jstrip-node { left: 28px; }
+          .jstrip-connector-top, .jstrip-connector-bottom {
+            display: none;
+          }
         }
 
         /* ── PUBLICATION ── */
@@ -1503,6 +2076,28 @@ export default function Portfolio() {
           color: var(--muted); font-size: 12px;
           font-family: 'IBM Plex Mono', monospace; margin: 0;
         }
+
+        /* ── RESPONSIVE: tablet ── */
+        @media (max-width: 900px) {
+          .edu-card { padding: 28px; gap: 24px; }
+          .pub-card { gap: 28px; padding: 28px; }
+        }
+
+        /* ── RESPONSIVE: mobile small ── */
+        @media (max-width: 480px) {
+          .wrap { padding: 0 16px; }
+          .hero h1 { font-size: clamp(32px, 9vw, 48px); }
+          .hero-desc { font-size: 15px; }
+          .hero-ctas { gap: 10px; }
+          .btn-primary, .btn-ghost { padding: 10px 16px; font-size: 13px; }
+          .md-exp-title { font-size: 20px; }
+          .pub-title { font-size: 24px; }
+          .awards-strip { grid-template-columns: 1fr; }
+          .contact-grid { grid-template-columns: 1fr; }
+          .jstrip-item { width: 130px; }
+          .metric-value { font-size: 16px; }
+          .mob-title { font-size: 16px; }
+        }
       `}</style>
 
       {/* ── SCROLL PROGRESS ── */}
@@ -1564,7 +2159,7 @@ export default function Portfolio() {
       <header className="hero" role="banner">
         <div className="wrap">
           <Reveal>
-            <span className="hero-eyebrow">AI & Machine Learning Engineer</span>
+            <span className="hero-eyebrow">AI &amp; Machine Learning Engineer</span>
             <h1>
               Balaji Ganesh
               <br />
@@ -1611,9 +2206,9 @@ export default function Portfolio() {
         </div>
       </header>
 
-      {/* ── ABOUT ── */}
+      {/* ── 01 // ABOUT ── */}
       <section className="section section-has-sticky" id="about" aria-labelledby="about-heading">
-        <StickyHeader num="01 //" title="About" accent="var(--teal)" />
+        <StickyHeader num="01 //" title="About" accent="var(--teal)" headingId="about-heading" />
         <div className="wrap">
           <Reveal>
             <p className="about-text">
@@ -1627,47 +2222,65 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── PROJECTS ── */}
+      {/* ── 02 // EXPERIENCE ── */}
+      <section
+        className="section section-has-sticky"
+        id="experience"
+        aria-labelledby="experience-heading"
+      >
+        <StickyHeader num="02 //" title="Experience" accent="var(--teal)" headingId="experience-heading" />
+        <div className="wrap">
+          <MasterDetail items={EXPERIENCE} layoutMode="row-below" showPeriod={true} />
+        </div>
+      </section>
+
+      {/* ── 03 // PROJECTS ── */}
       <section
         className="section section-has-sticky"
         id="projects"
         aria-labelledby="projects-heading"
       >
-        <StickyHeader num="02 //" title="Projects" accent="var(--teal)" />
+        <StickyHeader num="03 //" title="Projects" accent="var(--teal)" headingId="projects-heading" />
         <div className="wrap">
-          <ProjectMasterDetail projects={PROJECTS} />
+          <MasterDetail items={PROJECTS} layoutMode="sidebar" showPeriod={false} />
         </div>
       </section>
 
-      {/* ── JOURNEY ── */}
+      {/* ── 04 // EDUCATION ── */}
+      <section
+        className="section section-has-sticky"
+        id="education"
+        aria-labelledby="education-heading"
+      >
+        <StickyHeader num="04 //" title="Education" accent="var(--amber)" headingId="education-heading" />
+        <div className="wrap">
+          <Reveal>
+            <EducationCard edu={EDUCATION} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── 05 // JOURNEY (lightweight horizontal strip) ── */}
       <section
         className="section section-has-sticky"
         id="journey"
         aria-labelledby="journey-heading"
       >
-        <StickyHeader num="03 //" title="Journey" accent="var(--amber)" />
+        <StickyHeader num="05 //" title="Journey" accent="var(--amber)" headingId="journey-heading" />
         <div className="wrap">
-          <div className="journey-track" role="list">
-            {JOURNEY.map((node, i) => (
-              <JourneyNode
-                key={node.id}
-                node={node}
-                index={i}
-                isOpen={expandedJourneyId === node.id}
-                onToggle={() => setExpandedJourneyId(expandedJourneyId === node.id ? null : node.id)}
-              />
-            ))}
-          </div>
+          <Reveal>
+            <JourneyStrip milestones={HORIZONTAL_JOURNEY} />
+          </Reveal>
         </div>
       </section>
 
-      {/* ── PUBLICATION ── */}
+      {/* ── 06 // PUBLICATION ── */}
       <section
         className="section section-has-sticky"
         id="publication"
-        aria-labelledby="pub-heading"
+        aria-labelledby="publication-heading"
       >
-        <StickyHeader num="04 //" title="Publication" accent="var(--amber)" />
+        <StickyHeader num="06 //" title="Publication" accent="var(--amber)" headingId="publication-heading" />
         <div className="wrap">
           <Reveal delay={100}>
             <div className="pub-card">
@@ -1702,13 +2315,13 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── SKILLS ── */}
+      {/* ── 07 // SKILLS ── */}
       <section
         className="section section-has-sticky"
         id="skills"
         aria-labelledby="skills-heading"
       >
-        <StickyHeader num="05 //" title="Skills" accent="var(--teal)" />
+        <StickyHeader num="07 //" title="Skills" accent="var(--teal)" headingId="skills-heading" />
         <div className="wrap">
           <div className="skills-grid">
             {SKILLS.map((g, i) => (
@@ -1727,13 +2340,13 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── AWARDS ── */}
+      {/* ── 08 // AWARDS ── */}
       <section
         className="section section-has-sticky"
         id="awards"
         aria-labelledby="awards-heading"
       >
-        <StickyHeader num="06 //" title="Awards" accent="var(--amber)" />
+        <StickyHeader num="08 //" title="Awards" accent="var(--amber)" headingId="awards-heading" />
         <div className="wrap">
           <div className="awards-strip">
             {AWARDS.map((a, i) => (
@@ -1768,13 +2381,13 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── CONTACT ── */}
+      {/* ── 09 // CONTACT ── */}
       <section
         className="section section-has-sticky"
         id="contact"
         aria-labelledby="contact-heading"
       >
-        <StickyHeader num="07 //" title="Contact" accent="var(--teal)" />
+        <StickyHeader num="09 //" title="Contact" accent="var(--teal)" headingId="contact-heading" />
         <div className="wrap">
           <Reveal delay={100}>
             <div className="contact-grid">
