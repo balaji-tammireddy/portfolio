@@ -893,37 +893,20 @@ function MasterDetail({ items, layoutMode = "sidebar", showPeriod = false }) {
         </div>
       </div>
       <div
-        className="md-row-below-siblings"
+        className={`md-row-below-siblings ${minis.length === 0 ? "md-row-below-empty" : ""}`}
         style={{
-          display: "grid",
-          gap: "18px",
-          gridTemplateColumns: expandedId ? "1fr" : "1fr 1fr",
-          transition: "grid-template-columns 0.55s cubic-bezier(0.25, 1, 0.5, 1)"
+          "--sibling-count": minis.length || 1
         }}
       >
-        {items.map((p) => {
-          const isThisExpanded = p.id === expandedId;
-          return (
-            <div
-              key={p.id}
-              style={{
-                maxHeight: isThisExpanded ? "0px" : "400px",
-                opacity: isThisExpanded ? 0 : 1,
-                marginBottom: isThisExpanded ? "-18px" : "0px",
-                overflow: "hidden",
-                pointerEvents: isThisExpanded ? "none" : "auto",
-                transition: "max-height 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), margin-bottom 0.55s cubic-bezier(0.25, 1, 0.5, 1)"
-              }}
-            >
-              <MiniCard
-                item={p}
-                onClick={() => handleExpand(p.id)}
-                isSidebar={false}
-                showPeriod={showPeriod}
-              />
-            </div>
-          );
-        })}
+        {minis.map((p) => (
+          <MiniCard
+            key={p.id}
+            item={p}
+            onClick={() => handleExpand(p.id)}
+            isSidebar={false}
+            showPeriod={showPeriod}
+          />
+        ))}
       </div>
     </div>
   ) : !expandedId ? (
@@ -1511,10 +1494,9 @@ export default function Portfolio() {
           display: grid;
           gap: 18px;
           grid-template-columns: repeat(var(--sibling-count, 1), 1fr);
-          transition: grid-template-columns 0.5s cubic-bezier(0.25,1,0.5,1);
+          transition: grid-template-columns 0.5s cubic-bezier(0.25, 1, 0.5, 1), max-height 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, gap 0.4s ease;
           overflow: hidden;
           max-height: 2000px;
-          transition: max-height 0.55s cubic-bezier(0.25,1,0.5,1), opacity 0.4s ease, gap 0.4s ease;
           opacity: 1;
         }
         .md-row-below-empty {
