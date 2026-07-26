@@ -39,6 +39,22 @@ const PROJECTS = [
     github: "https://github.com/balaji-tammireddy/DeepStack",
   },
   {
+    id: "papertrail",
+    category: "Generative AI & Agentic Systems",
+    accentVar: "var(--teal)",
+    title: "PaperTrail",
+    subtitle: "Citation-Grounded Research Assistant",
+    summary:
+      "A multi-agent research assistant that reads papers structurally instead of chunking them, so every answer cites a real section.",
+    tech: ["Python", "LangChain", "LangGraph", "Streamlit", "PageIndex"],
+    metrics: [],
+    details:
+      "Built a multi-agent research assistant with three core tools — Ask, Discover, and Synthesize — using LangGraph orchestrator-worker pipelines to coordinate document analysis across multiple papers. Implemented vectorless retrieval that parses PDFs into structured section trees instead of embedding-based chunks, letting the LLM search section IDs directly for citation-grounded, hallucination-free answers. Added an LLM-powered arXiv discovery agent with relevance filtering and a bounded retry mechanism, plus an automated literature-review generator that exports a structured, multi-section review to PDF. Designed with a Bring-Your-Own-Key architecture — no documents or API keys are stored server-side.",
+    github:
+      "https://github.com/balaji-tammireddy/Research-Assistant-Intelligent-System",
+    live: "https://papertrails.streamlit.app/",
+  },
+  {
     id: "concrete",
     category: "Artificial Intelligence & Machine Learning",
     accentVar: "var(--teal)",
